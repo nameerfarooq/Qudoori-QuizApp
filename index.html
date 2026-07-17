@@ -1,0 +1,2131 @@
+<!doctype html>
+<html lang="ur">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>زکوٰۃ و حج کے مسائل — کوئز</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --paper: #f1e7d0;
+        --paper-dark: #e6d8b8;
+        --ink: #2a1f16;
+        --ink-soft: #55483a;
+        --maroon: #7b2d26;
+        --maroon-dark: #5c211c;
+        --brass: #ad8a4e;
+        --brass-light: #cbab6f;
+        --teal: #24424d;
+        --good: #3f6d45;
+        --bad: #9b3a32;
+        --shadow: rgba(42, 31, 22, 0.25);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        min-height: 100%;
+        background:
+          radial-gradient(ellipse at top left, #f7efdc 0%, transparent 55%),
+          radial-gradient(ellipse at bottom right, #e9dcbb 0%, transparent 55%),
+          var(--paper);
+        font-family: "Inter", sans-serif;
+        color: var(--ink);
+      }
+
+      body {
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        padding: 32px 16px 60px;
+        overflow-x: hidden;
+      }
+
+      .stage {
+        width: 100%;
+        max-width: 720px;
+        position: relative;
+      }
+
+      .salat-banner {
+        direction: rtl;
+        text-align: center;
+        color: var(--maroon-dark);
+        background: linear-gradient(180deg, #f8f0dc 0%, #efe0bd 100%);
+        border: 1px solid var(--brass);
+        border-radius: 4px;
+        padding: 16px 18px;
+        font-size: 18px;
+        line-height: 1.9;
+        margin-bottom: 14px;
+        box-shadow:
+          0 6px 16px var(--shadow),
+          0 1px 0 var(--brass-light) inset;
+      }
+
+      .site-footer {
+        text-align: center;
+        margin-top: 18px;
+        font-family: "Inter", sans-serif;
+        font-size: 13px;
+        color: var(--ink-soft);
+        letter-spacing: 0.2px;
+      }
+      .site-footer a {
+        color: var(--maroon);
+        text-decoration: none;
+        font-weight: 600;
+        border-bottom: 1px solid var(--brass-light);
+        transition:
+          color 0.15s ease,
+          border-color 0.15s ease;
+      }
+      .site-footer a:hover {
+        color: var(--maroon-dark);
+        border-color: var(--maroon);
+      }
+
+      /* ---------- Card ---------- */
+      .card {
+        position: relative;
+        background: linear-gradient(180deg, #f8f0dc 0%, #f1e7d0 100%);
+        border: 1px solid var(--brass);
+        border-radius: 4px;
+        box-shadow:
+          0 18px 40px var(--shadow),
+          0 2px 0 var(--brass-light) inset;
+        padding: 40px 36px 32px;
+        overflow: hidden;
+        animation: cardIn 0.5s ease;
+      }
+
+      @keyframes cardIn {
+        from {
+          opacity: 0;
+          transform: translateY(14px) scale(0.985);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      .card::before,
+      .card::after {
+        content: "";
+        position: absolute;
+        width: 34px;
+        height: 34px;
+        border: 2px solid var(--brass);
+        opacity: 0.75;
+      }
+      .card::before {
+        top: 10px;
+        inset-inline-start: 10px;
+        border-inline-end: none;
+        border-bottom: none;
+      }
+      .card::after {
+        bottom: 10px;
+        inset-inline-end: 10px;
+        border-inline-start: none;
+        border-top: none;
+      }
+
+      .rule {
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--brass) 15%,
+          var(--brass) 85%,
+          transparent
+        );
+        margin: 14px 0 22px;
+        position: relative;
+      }
+      .rule::after {
+        content: "◆";
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        background: var(--paper);
+        color: var(--brass);
+        font-size: 12px;
+        padding: 0 8px;
+      }
+
+      .eyebrow {
+        /* font-family: "Noto Nastaliq Urdu", serif; */
+        direction: rtl;
+        text-align: center;
+        color: var(--maroon);
+        font-size: 20px;
+        letter-spacing: 0.5px;
+      }
+
+      .headline {
+        /* font-family: "Noto Nastaliq Urdu", serif; */
+        direction: rtl;
+        text-align: center;
+        color: var(--ink);
+        font-size: 34px;
+        line-height: 1.5;
+        margin: 4px 0 0;
+      }
+
+      .sub-note {
+        font-family: "Inter", sans-serif;
+        text-align: center;
+        color: var(--ink-soft);
+        font-size: 13px;
+        margin-top: 10px;
+        letter-spacing: 0.2px;
+      }
+
+      /* ---------- Intro screen ---------- */
+      #intro-screen p.desc {
+        font-family: "Noto Nastaliq Urdu", serif;
+        direction: rtl;
+        text-align: center;
+        font-size: 22px;
+        line-height: 2;
+        color: var(--ink-soft);
+        margin: 18px 0 28px;
+      }
+
+      .stat-row {
+        display: flex;
+        justify-content: center;
+        gap: 28px;
+        margin-bottom: 30px;
+      }
+      .stat {
+        text-align: center;
+      }
+      .stat .num {
+        font-family: "Inter", sans-serif;
+        font-weight: 700;
+        font-size: 26px;
+        color: var(--maroon);
+        display: block;
+      }
+      .stat .lbl {
+        font-family: "Noto Nastaliq Urdu", serif;
+        direction: rtl;
+        font-size: 15px;
+        color: var(--ink-soft);
+      }
+
+      /* ---------- Buttons ---------- */
+      .btn {
+        display: block;
+        margin: 0 auto;
+        font-family: "Noto Nastaliq Urdu", serif;
+        direction: rtl;
+        font-size: 22px;
+        background: var(--maroon);
+        color: #f6ead0;
+        border: 1px solid var(--maroon-dark);
+        padding: 12px 42px;
+        border-radius: 3px;
+        cursor: pointer;
+        box-shadow:
+          0 4px 0 var(--maroon-dark),
+          0 8px 16px var(--shadow);
+        transition:
+          transform 0.12s ease,
+          box-shadow 0.12s ease;
+        position: relative;
+        overflow: hidden;
+      }
+      .btn:hover {
+        transform: translateY(-2px);
+        box-shadow:
+          0 6px 0 var(--maroon-dark),
+          0 12px 20px var(--shadow);
+      }
+      .btn:active {
+        transform: translateY(2px);
+        box-shadow: 0 2px 0 var(--maroon-dark);
+      }
+      .btn:disabled {
+        background: #b9ab8c;
+        border-color: #a3966f;
+        color: #efe6d0;
+        cursor: not-allowed;
+        box-shadow: none;
+        transform: none;
+      }
+      .btn:focus-visible {
+        outline: 3px solid var(--teal);
+        outline-offset: 3px;
+      }
+
+      .btn-ghost {
+        background: transparent;
+        color: var(--maroon);
+        box-shadow: none;
+        border: 1px solid var(--brass);
+      }
+      .btn-ghost:hover {
+        background: var(--paper-dark);
+        box-shadow: none;
+      }
+
+      .ripple {
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.55);
+        transform: scale(0);
+        animation: rippleAnim 0.55s ease-out forwards;
+        pointer-events: none;
+      }
+      @keyframes rippleAnim {
+        to {
+          transform: scale(3);
+          opacity: 0;
+        }
+      }
+
+      /* ---------- Progress ---------- */
+      .progress-wrap {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        direction: rtl;
+        margin-bottom: 26px;
+      }
+      .progress-label {
+        font-family: "Noto Nastaliq Urdu", serif;
+        font-size: 18px;
+        color: var(--ink-soft);
+        white-space: nowrap;
+        min-width: 92px;
+        text-align: left;
+      }
+      .progress-track {
+        flex: 1;
+        height: 9px;
+        border-radius: 5px;
+        background: var(--paper-dark);
+        border: 1px solid var(--brass-light);
+        overflow: hidden;
+        position: relative;
+      }
+      .progress-fill {
+        height: 100%;
+        background: linear-gradient(90deg, var(--brass), var(--maroon));
+        width: 0%;
+        transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+      }
+      .progress-fill::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.5),
+          transparent
+        );
+        animation: shimmer 1.6s linear infinite;
+      }
+      @keyframes shimmer {
+        from {
+          transform: translateX(-100%);
+        }
+        to {
+          transform: translateX(100%);
+        }
+      }
+
+      .streak-badge {
+        font-family: "Inter", sans-serif;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--maroon);
+        background: #f3e2d6;
+        border: 1px solid var(--brass-light);
+        border-radius: 12px;
+        padding: 2px 10px;
+        white-space: nowrap;
+        opacity: 0;
+        transform: scale(0.7);
+        transition: all 0.25s ease;
+      }
+      .streak-badge.show {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      /* ---------- Question ---------- */
+      .q-wrap {
+        animation: qIn 0.32s ease;
+      }
+      @keyframes qIn {
+        from {
+          opacity: 0;
+          transform: translateX(12px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+      [dir-rtl-anim="1"] .q-wrap {
+        animation-name: qInRtl;
+      }
+      @keyframes qInRtl {
+        from {
+          opacity: 0;
+          transform: translateX(-12px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      .question {
+        font-family: "Noto Nastaliq Urdu", serif;
+        direction: rtl;
+        text-align: right;
+        font-size: 26px;
+        line-height: 1.9;
+        color: var(--ink);
+        margin-bottom: 22px;
+        min-height: 70px;
+      }
+
+      .options {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-bottom: 22px;
+      }
+
+      .option {
+        font-family: "Noto Nastaliq Urdu", serif;
+        direction: rtl;
+        text-align: right;
+        font-size: 21px;
+        background: #fbf5e6;
+        border: 1px solid var(--brass-light);
+        border-radius: 4px;
+        padding: 14px 20px;
+        cursor: pointer;
+        transition:
+          background 0.15s ease,
+          border-color 0.15s ease,
+          transform 0.12s ease,
+          box-shadow 0.15s ease;
+        color: var(--ink);
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .option .key-hint {
+        font-family: "Inter", sans-serif;
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--brass);
+        border: 1px solid var(--brass-light);
+        border-radius: 4px;
+        width: 20px;
+        height: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .option:hover:not(.locked) {
+        background: var(--paper-dark);
+        border-color: var(--brass);
+        transform: translateY(-1px);
+        box-shadow: 0 4px 10px rgba(42, 31, 22, 0.12);
+      }
+      .option:focus-visible {
+        outline: 3px solid var(--teal);
+        outline-offset: 2px;
+      }
+
+      .option.selected {
+        border-color: var(--maroon);
+        background: #f3e2d6;
+      }
+      .option.correct {
+        border-color: var(--good);
+        background: #e4efe1;
+        color: var(--good);
+        font-weight: 600;
+        animation: correctPulse 0.45s ease;
+      }
+      .option.incorrect {
+        border-color: var(--bad);
+        background: #f5e3e0;
+        color: var(--bad);
+        font-weight: 600;
+        animation: shake 0.4s ease;
+      }
+      .option.locked {
+        cursor: default;
+      }
+      .option.locked:hover {
+        transform: none;
+        box-shadow: none;
+      }
+
+      @keyframes correctPulse {
+        0% {
+          transform: scale(1);
+        }
+        40% {
+          transform: scale(1.02);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+      @keyframes shake {
+        0%,
+        100% {
+          transform: translateX(0);
+        }
+        20% {
+          transform: translateX(-6px);
+        }
+        40% {
+          transform: translateX(6px);
+        }
+        60% {
+          transform: translateX(-4px);
+        }
+        80% {
+          transform: translateX(4px);
+        }
+      }
+
+      .icon-badge {
+        font-family: "Inter", sans-serif;
+        font-weight: 700;
+        font-size: 14px;
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        opacity: 0;
+        transform: scale(0.4);
+        transition: all 0.25s ease;
+      }
+      .option.correct .icon-badge {
+        opacity: 1;
+        transform: scale(1);
+        background: var(--good);
+        color: #fff;
+      }
+      .option.incorrect .icon-badge {
+        opacity: 1;
+        transform: scale(1);
+        background: var(--bad);
+        color: #fff;
+      }
+
+      .explanation {
+        max-height: 0;
+        opacity: 0;
+        overflow: hidden;
+        font-family: "Noto Nastaliq Urdu", serif;
+        direction: rtl;
+        text-align: right;
+        font-size: 18px;
+        line-height: 1.85;
+        background: var(--paper-dark);
+        border-inline-start: 4px solid var(--teal);
+        padding: 0 18px;
+        border-radius: 3px;
+        color: var(--ink-soft);
+        margin-bottom: 0;
+        transition:
+          max-height 0.35s ease,
+          opacity 0.3s ease,
+          padding 0.35s ease,
+          margin 0.35s ease;
+      }
+      .explanation.show {
+        max-height: 260px;
+        opacity: 1;
+        padding: 14px 18px;
+        margin-bottom: 22px;
+      }
+
+      .footer-row {
+        display: flex;
+        justify-content: center;
+      }
+
+      /* ---------- Result screen ---------- */
+      #result-screen {
+        display: none;
+        text-align: center;
+      }
+
+      .score-circle {
+        width: 176px;
+        height: 176px;
+        margin: 8px auto 18px;
+        border-radius: 50%;
+        border: 4px solid var(--brass);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        background: radial-gradient(circle, #fbf5e6 0%, var(--paper) 100%);
+        box-shadow: 0 10px 24px var(--shadow);
+        position: relative;
+        animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+      @keyframes popIn {
+        from {
+          transform: scale(0.6);
+          opacity: 0;
+        }
+        to {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+      .score-circle .big {
+        font-family: "Amiri", serif;
+        font-weight: 700;
+        font-size: 46px;
+        line-height: 1;
+        background: linear-gradient(
+          135deg,
+          var(--maroon),
+          var(--brass) 65%,
+          var(--maroon-dark)
+        );
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        letter-spacing: 1px;
+        text-shadow: 0 1px 0 rgba(255, 255, 255, 0.3);
+      }
+      .score-circle .small {
+        font-family: "Noto Nastaliq Urdu", serif;
+        font-size: 15px;
+        color: var(--ink-soft);
+        margin-top: 4px;
+      }
+
+      .remark {
+        font-family: "Noto Nastaliq Urdu", serif;
+        direction: rtl;
+        font-size: 26px;
+        color: var(--ink);
+        margin-bottom: 8px;
+      }
+      .remark-sub {
+        font-family: "Noto Nastaliq Urdu", serif;
+        direction: rtl;
+        font-size: 17px;
+        color: var(--ink-soft);
+        margin-bottom: 28px;
+      }
+
+      .btn-row {
+        display: flex;
+        gap: 14px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .review-list {
+        text-align: right;
+        direction: rtl;
+        margin-top: 30px;
+        border-top: 1px dashed var(--brass-light);
+        padding-top: 20px;
+      }
+      .review-item {
+        font-family: "Noto Nastaliq Urdu", serif;
+        font-size: 17px;
+        line-height: 1.8;
+        padding: 10px 0;
+        border-bottom: 1px solid var(--paper-dark);
+      }
+      .review-item .tag {
+        font-family: "Inter", sans-serif;
+        font-size: 12px;
+        font-weight: 700;
+        padding: 2px 8px;
+        border-radius: 10px;
+        margin-inline-start: 8px;
+      }
+      .tag.ok {
+        background: #e4efe1;
+        color: var(--good);
+      }
+      .tag.no {
+        background: #f5e3e0;
+        color: var(--bad);
+      }
+
+      /* confetti */
+      .confetti-piece {
+        position: fixed;
+        top: -20px;
+        width: 9px;
+        height: 14px;
+        opacity: 0.9;
+        z-index: 9999;
+        pointer-events: none;
+        animation: fall linear forwards;
+      }
+      @keyframes fall {
+        to {
+          transform: translateY(105vh) rotate(540deg);
+          opacity: 0.2;
+        }
+      }
+
+      /* Subhan Allah celebration overlay */
+      .subhanallah-overlay {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        pointer-events: none;
+        z-index: 10000;
+        overflow: hidden;
+      }
+
+      .subhanallah-text {
+        font-family: "Noto Nastaliq Urdu", serif;
+        direction: rtl;
+        font-size: 58px;
+        color: var(--maroon);
+        background: rgba(248, 240, 220, 0.92);
+        border: 2px solid var(--brass);
+        border-radius: 10px;
+        padding: 16px 44px;
+        white-space: nowrap;
+        text-shadow: 0 2px 0 var(--brass-light);
+        box-shadow: 0 18px 40px var(--shadow);
+        animation: subhanPop 2.5s ease forwards;
+      }
+
+      @keyframes subhanPop {
+        0% {
+          opacity: 0;
+          transform: scale(0.55) translateY(10px);
+        }
+        14% {
+          opacity: 1;
+          transform: scale(1.1) translateY(0);
+        }
+        24% {
+          transform: scale(1) translateY(0);
+        }
+        82% {
+          opacity: 1;
+          transform: scale(1) translateY(0);
+        }
+        100% {
+          opacity: 0;
+          transform: scale(0.92) translateY(-8px);
+        }
+      }
+
+      .heart-piece {
+        position: fixed;
+        bottom: -40px;
+        z-index: 9999;
+        opacity: 0.95;
+        pointer-events: none;
+        animation: heartRise linear forwards;
+      }
+
+      @keyframes heartRise {
+        to {
+          transform: translateY(-115vh) translateX(var(--drift, 0px)) rotate(25deg);
+          opacity: 0;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .card {
+          padding: 28px 18px 24px;
+        }
+        .headline {
+          font-size: 27px;
+        }
+        .question {
+          font-size: 22px;
+        }
+        .option {
+          font-size: 18px;
+          padding: 12px 14px;
+        }
+        .score-circle {
+          width: 150px;
+          height: 150px;
+        }
+        .score-circle .big {
+          font-size: 36px;
+        }
+        .subhanallah-text {
+          font-size: 32px;
+          padding: 10px 24px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+    <!--
+      ANALYTICS (GoatCounter — free, privacy-friendly, no login wall for you needed by visitors):
+      1) Go to https://www.goatcounter.com/ and sign up free (just email).
+      2) It gives you a code like "yourname.goatcounter.com" — replace
+         REPLACE_WITH_YOUR_CODE below with just "yourname" (without .goatcounter.com).
+      3) After that, every page open + every quiz-start + quiz-complete will show
+         up in your GoatCounter dashboard automatically.
+    -->
+    <script
+      data-goatcounter="https://nameer.goatcounter.com/count"
+      async
+      src="//gc.zgo.at/count.js"
+    ></script>
+  </head>
+  <body>
+    <div class="stage">
+      <div class="salat-banner">
+        الصلاۃ والسلام علیک یا سیدی یا خاتم النبیین ﷺ
+      </div>
+      <div class="card" id="main-card">
+        <div class="eyebrow">مختصرالقدوری — کتاب الزکوٰۃ و کتاب الحج</div>
+        <h1 class="headline">زکوٰۃ و حج کے مسائل کا کوئز</h1>
+        <div class="rule"></div>
+
+        <!-- INTRO -->
+        <div id="intro-screen">
+          <p class="desc">
+            کتاب کے صفحہ ۱۰۰ تا ۱۱۳ (زکوٰۃ) اور صفحہ ۱۲۲ تا ۱۴۳ (حج) میں
+            بیان کردہ مسائل پر مبنی کوئز۔<br />ہر مرتبہ ۲۵ سوالات بے ترتیب
+            انداز میں چنے جاتے ہیں: ۱۳ زکوٰۃ اور ۱۲ حج کے سوالات۔
+          </p>
+          <div class="stat-row">
+            <div class="stat">
+              <span class="num">25</span><span class="lbl">سوالات فی کوئز</span>
+            </div>
+            
+            <div class="stat">
+              <span class="num">~10</span><span class="lbl">منٹ</span>
+            </div>
+          </div>
+          <button class="btn" id="start-btn">شروع کریں</button>
+          <p class="sub-note">
+            اشارہ: جوابات کے لیے کی بورڈ پر 1، 2، 3، 4 بھی استعمال ہو سکتے ہیں
+          </p>
+        </div>
+
+        <!-- QUIZ -->
+        <div id="quiz-screen" style="display: none">
+          <div class="progress-wrap">
+            <span class="progress-label" id="progress-label">سوال ۱ / ۲۵</span>
+            <div class="progress-track">
+              <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <span class="streak-badge" id="streak-badge">🔥 x3</span>
+          </div>
+          <div class="q-wrap" id="q-wrap">
+            <div class="question" id="question-text"></div>
+            <div class="options" id="options-container"></div>
+            <div class="explanation" id="explanation-box"></div>
+          </div>
+          <div class="footer-row">
+            <button class="btn" id="next-btn" disabled>اگلا سوال</button>
+          </div>
+        </div>
+
+        <!-- RESULT -->
+        <div id="result-screen">
+          <div class="score-circle">
+            <span class="big" id="score-big">۰/۲۵</span>
+            <span class="small">درست جوابات</span>
+          </div>
+          <div class="remark" id="remark-text"></div>
+          <div class="remark-sub" id="remark-sub"></div>
+          <div class="btn-row">
+            <button class="btn" id="retry-btn">نیا کوئز کھیلیں</button>
+            <button class="btn btn-ghost" id="review-btn">جوابات دیکھیں</button>
+          </div>
+          <div class="review-list" id="review-list" style="display: none"></div>
+        </div>
+      </div>
+
+      <div class="site-footer">
+        made by
+        <a href="https://nameer.netlify.app/" target="_blank" rel="noopener"
+          >Muhammad Nameer</a
+        >
+      </div>
+    </div>
+
+    <script>
+      const urduDigits = ["۰", "۱", "۲", "۳", "۴", "۵", "۶", "۷", "۸", "۹"];
+      function toUrduNum(n) {
+        return String(n)
+          .split("")
+          .map((ch) => (/[0-9]/.test(ch) ? urduDigits[ch] : ch))
+          .join("");
+      }
+
+      // ---------- Master bank: 45 Zakat questions ----------
+      const zakatQuestions = [
+        {
+          q: "زکوٰۃ واجب ہونے کی بنیادی شرائط میں سے ایک کیا ہے؟",
+          options: [
+            "نمازی ہونا",
+            "آزاد، مسلمان اور مالکِ نصاب ہو کر نصاب پر ایک سال گزرنا",
+            "شادی شدہ ہونا",
+            "مقیم ہونا",
+          ],
+          correct: 1,
+          exp: "زکوٰۃ اسی پر واجب ہوتی ہے جو آزاد، مسلمان، عاقل بالغ اور صاحبِ نصاب ہو اور اس کے نصاب پر ایک پورا سال گزر چکا ہو۔",
+        },
+
+        {
+          q: "مکاتب غلام (جو اپنی آزادی کی رقم ادا کر رہا ہو) کے مال پر زکوٰۃ کا کیا حکم ہے؟",
+          options: [
+            "پوری زکوٰۃ واجب ہے",
+            "زکوٰۃ واجب نہیں، کیونکہ وہ مال کا مکمل مالک نہیں",
+            "نصف زکوٰۃ واجب ہے",
+            "زکوٰۃ مالک پر واجب ہوگی",
+          ],
+          correct: 1,
+          exp: "مکاتب کے پاس نصاب کے برابر مال ہونے کے باوجود اس پر زکوٰۃ واجب نہیں، اس لیے کہ وہ اپنے مال کا مکمل مالک نہیں سمجھا جاتا۔",
+        },
+
+        {
+          q: "اگر کسی شخص پر اتنا ہی یا اس سے زیادہ قرض ہو جتنا اس کا زکوٰۃ والا مال ہے تو زکوٰۃ کا کیا حکم ہے؟",
+          options: [
+            "پوری زکوٰۃ واجب ہوگی",
+            "زکوٰۃ واجب نہیں ہوگی",
+            "آدھی زکوٰۃ واجب ہوگی",
+            "قرض خواہ پر واجب ہوگی",
+          ],
+          correct: 1,
+          exp: "جس مال میں سے قرض کی مقدار نکال دی جائے اور نصاب باقی نہ رہے، تو ایسے مال میں زکوٰۃ واجب نہیں ہوتی۔",
+        },
+
+        {
+          q: "زکوٰۃ کی نیت کس وقت کی جانی ضروری ہے؟",
+          options: [
+            "صرف عید کے دن",
+            "ادا کرتے وقت یا مال الگ کرتے وقت",
+            "نیت کی کوئی ضرورت نہیں",
+            "صرف رمضان میں",
+          ],
+          correct: 1,
+          exp: "زکوٰۃ کی ادائیگی کے لیے نیت کا ہونا شرط ہے، خواہ ادا کرتے وقت کی جائے یا مال کو زکوٰۃ کے طور پر الگ رکھتے وقت۔",
+        },
+
+        {
+          q: "کتنے اونٹوں سے کم تعداد میں زکوٰۃ واجب نہیں ہوتی؟",
+          options: ["تین سے کم", "پانچ سے کم", "دس سے کم", "بیس سے کم"],
+          correct: 1,
+          exp: "پانچ سے کم اونٹوں میں زکوٰۃ واجب نہیں۔ زکوٰۃ کا سلسلہ پانچ اونٹوں سے شروع ہوتا ہے۔",
+        },
+
+        {
+          q: "پانچ اونٹوں پر کتنی زکوٰۃ واجب ہوتی ہے؟",
+          options: ["ایک اونٹ", "ایک بکری", "دو بکریاں", "کچھ بھی نہیں"],
+          correct: 1,
+          exp: "پانچ اونٹ ہونے پر ایک بکری بطور زکوٰۃ واجب ہوتی ہے، اور یہ سلسلہ ہر پانچ اونٹ پر ایک بکری کے حساب سے چوبیس اونٹوں تک چلتا ہے۔",
+        },
+
+        {
+          q: "پچیس سے پینتیس اونٹوں کے درمیان بطور زکوٰۃ کیا واجب ہوتا ہے؟",
+          options: [
+            "بنتِ مخاض (ایک سالہ اونٹنی کا بچہ)",
+            "بنتِ لبون (دو سالہ اونٹنی کا بچہ)",
+            "حِقّہ (تین سالہ اونٹنی کا بچہ)",
+            "دو بکریاں",
+          ],
+          correct: 0,
+          exp: "پچیس اونٹ مکمل ہونے پر ایک بنتِ مخاض یعنی اونٹنی کا ایک سالہ بچہ بطور زکوٰۃ واجب ہوتا ہے، اور یہ حکم پینتیس اونٹوں تک برقرار رہتا ہے۔",
+        },
+
+        {
+          q: "چھتیس سے پینتالیس اونٹوں کے درمیان کیا واجب ہوتا ہے؟",
+          options: [
+            "بنتِ مخاض",
+            "بنتِ لبون (دو سالہ اونٹنی کا بچہ)",
+            "حِقّہ",
+            "جذعہ",
+          ],
+          correct: 1,
+          exp: "چھتیس اونٹ مکمل ہونے پر ایک بنتِ لبون یعنی اونٹنی کا دو سالہ بچہ واجب ہوتا ہے، اور یہ سلسلہ پینتالیس تک چلتا ہے۔",
+        },
+
+        {
+          q: "چھیالیس سے ساٹھ اونٹوں کے درمیان بطور زکوٰۃ کیا واجب ہوتا ہے؟",
+          options: [
+            "بنتِ لبون",
+            "جذعہ",
+            "حِقّہ (تین سالہ اونٹنی کا بچہ)",
+            "دو حِقّہ",
+          ],
+          correct: 2,
+          exp: "چھیالیس اونٹ ہونے پر ایک حِقّہ یعنی اونٹنی کا تین سالہ بچہ بطور زکوٰۃ واجب ہوتا ہے، اور یہ ساٹھ اونٹوں تک برقرار رہتا ہے۔",
+        },
+
+        {
+          q: "گائے (باب صدقۃ البقر) میں زکوٰۃ کا نصاب کتنے سے شروع ہوتا ہے؟",
+          options: ["بیس", "تیس", "چالیس", "پچاس"],
+          correct: 1,
+          exp: "تیس سے کم گائیوں میں زکوٰۃ واجب نہیں ہوتی۔ نصاب کا آغاز تیس گائیوں سے ہوتا ہے۔",
+        },
+
+        {
+          q: "تیس گائیوں پر بطور زکوٰۃ کیا واجب ہوتا ہے؟",
+          options: [
+            "تَبِیع/تَبِیعہ (ایک سالہ بچھڑا)",
+            "مُسِنّہ (دو سالہ بچھڑا)",
+            "ایک بکری",
+            "دو بکریاں",
+          ],
+          correct: 0,
+          exp: "تیس گائیوں پر ایک تَبِیع یا تَبِیعہ، یعنی ایک سال کا بچھڑا یا بچھڑی، بطور زکوٰۃ واجب ہوتا ہے۔",
+        },
+
+        {
+          q: "چالیس گائیوں پر بطور زکوٰۃ کیا واجب ہوتا ہے؟",
+          options: [
+            "تَبِیع",
+            "مُسِنّہ (دو سالہ بچھڑا)",
+            "ایک بکری",
+            "کچھ نہیں",
+          ],
+          correct: 1,
+          exp: "چالیس گائیوں پر ایک مُسِنّہ، یعنی دو سال کا بچھڑا، بطور زکوٰۃ واجب ہوتا ہے۔",
+        },
+
+        {
+          q: "بکریوں (باب صدقۃ الغنم) میں زکوٰۃ کا نصاب کتنا ہے؟",
+          options: ["بیس", "چالیس", "ساٹھ", "سو"],
+          correct: 1,
+          exp: "چالیس سے کم بکریوں میں زکوٰۃ واجب نہیں۔ نصاب چالیس بکریوں سے شروع ہوتا ہے۔",
+        },
+
+        {
+          q: "چالیس سے ایک سو بیس بکریوں تک کتنی زکوٰۃ واجب ہوتی ہے؟",
+          options: ["ایک بکری", "دو بکریاں", "تین بکریاں", "چار بکریاں"],
+          correct: 0,
+          exp: "چالیس سے ایک سو بیس بکریوں تک صرف ایک بکری بطور زکوٰۃ واجب ہوتی ہے۔",
+        },
+
+        {
+          q: "گھوڑوں کی زکوٰۃ میں مالک کو کیا اختیار حاصل ہے؟",
+          options: [
+            "صرف ایک دینار دینا لازم ہے",
+            "ہر گھوڑے پر ایک دینار دے، یا قیمت لگا کر ڈھائی فیصد کے حساب سے دے",
+            "زکوٰۃ بالکل واجب نہیں",
+            "صرف کھجور میں زکوٰۃ دے",
+          ],
+          correct: 1,
+          exp: "مالک کو اختیار ہے کہ وہ ہر گھوڑے کے بدلے ایک دینار دے، یا تمام گھوڑوں کی قیمت لگا کر اس میں سے ڈھائی فیصد بطور زکوٰۃ ادا کرے۔",
+        },
+
+        {
+          q: "امام ابوحنیفہ رحمہ اللہ تعالیٰ کے نزدیک گھوڑوں کی زکوٰۃ کب واجب ہوتی ہے؟",
+          options: [
+            "ہمیشہ واجب ہوتی ہے",
+            "جب نر اور مادہ دونوں مل کر جنگل میں چرتے ہوں",
+            "صرف مادہ گھوڑیوں پر",
+            "کبھی واجب نہیں ہوتی",
+          ],
+          correct: 1,
+          exp: "امام اعظم ابوحنیفہ رحمہ اللہ کے نزدیک زکوٰۃ اسی وقت واجب ہوتی ہے جب نر اور مادہ گھوڑے ساتھ ہوں اور سال بھر جنگل میں چرتے ہوں۔",
+        },
+
+        {
+          q: "چاندی (باب زکوٰۃ الفضہ) میں زکوٰۃ کا نصاب کتنا ہے؟",
+          options: ["ایک سو درہم", "دو سو درہم", "تین سو درہم", "پانچ سو درہم"],
+          correct: 1,
+          exp: "چاندی کا نصاب دو سو درہم ہے۔ اس سے کم چاندی میں زکوٰۃ واجب نہیں ہوتی۔",
+        },
+
+        {
+          q: "دو سو درہم چاندی پر ایک سال گزرنے کے بعد کتنی زکوٰۃ واجب ہوتی ہے؟",
+          options: ["دو درہم", "پانچ درہم", "دس درہم", "بیس درہم"],
+          correct: 1,
+          exp: "دو سو درہم پر پانچ درہم زکوٰۃ واجب ہوتی ہے، جو کہ ڈھائی فیصد کے مطابق ہے۔",
+        },
+
+        {
+          q: "سونے (باب زکوٰۃ الذھب) میں زکوٰۃ کا نصاب کتنا ہے؟",
+          options: ["دس مثقال", "بیس مثقال", "تیس مثقال", "چالیس مثقال"],
+          correct: 1,
+          exp: "سونے کا نصاب بیس مثقال ہے۔ اس سے کم سونے میں زکوٰۃ واجب نہیں ہوتی۔",
+        },
+
+        {
+          q: "بیس مثقال سونے پر ایک سال گزرنے کے بعد کتنی زکوٰۃ واجب ہوتی ہے؟",
+          options: ["ایک مثقال", "نصف مثقال", "دو مثقال", "ایک چوتھائی مثقال"],
+          correct: 1,
+          exp: "بیس مثقال سونے پر نصف مثقال زکوٰۃ واجب ہوتی ہے، جو ڈھائی فیصد کے برابر ہے۔",
+        },
+
+        {
+          q: "سامانِ تجارت (باب زکوٰۃ العروض) کی زکوٰۃ کب واجب ہوتی ہے؟",
+          options: [
+            "جب سامان بک جائے",
+            "جب اس کی قیمت سونے یا چاندی کے نصاب کو پہنچ جائے",
+            "کبھی واجب نہیں ہوتی",
+            "صرف منافع پر واجب ہوتی ہے",
+          ],
+          correct: 1,
+          exp: "تجارت کا سامان خواہ کسی بھی قسم کا ہو، جب اس کی قیمت نصاب کے برابر ہو جائے تو اس پر زکوٰۃ واجب ہو جاتی ہے۔",
+        },
+
+        {
+          q: "اگر تجارتی مال کا نصاب سال کے شروع اور آخر میں پورا ہو، مگر درمیان میں کم ہو جائے، تو زکوٰۃ کا کیا حکم ہے؟",
+          options: [
+            "زکوٰۃ ساقط ہو جائے گی",
+            "زکوٰۃ بہرحال واجب رہے گی، درمیان کی کمی اثرانداز نہیں ہوتی",
+            "آدھی زکوٰۃ واجب ہوگی",
+            "نیا سال شمار ہوگا",
+          ],
+          correct: 1,
+          exp: "جب نصاب سال کے دونوں طرفوں یعنی شروع اور آخر میں مکمل ہو تو درمیان میں نصاب کا عارضی طور پر کم ہو جانا زکوٰۃ کے فریضہ ہونے کو ساقط نہیں کرتا۔",
+        },
+
+        {
+          q: "امام ابوحنیفہ رحمہ اللہ تعالیٰ کے نزدیک عُشر (کھیتی اور پھلوں کی زکوٰۃ) کس پیداوار پر واجب ہے؟",
+          options: [
+            "صرف گندم اور جو پر",
+            "ہر اس چیز پر جو زمین سے پیدا ہو (لکڑی، گھاس کے علاوہ)، چاہے کم ہو یا زیادہ",
+            "صرف پھلوں پر",
+            "صرف وہ پیداوار جو نصاب تک پہنچے",
+          ],
+          correct: 1,
+          exp: "امام اعظم ابوحنیفہ رحمہ اللہ کے نزدیک عُشر ہر اس زمینی پیداوار میں واجب ہے جو نہری پانی یا بارش سے سیراب ہو، خواہ مقدار کم ہو یا زیادہ (سوائے لکڑی اور گھاس کے)۔",
+        },
+
+        {
+          q: "زکوٰۃ اپنے کن قریبی رشتہ داروں کو دینا جائز نہیں؟",
+          options: [
+            "دور کے رشتہ داروں کو",
+            "والدین، اولاد اور اپنے شوہر یا بیوی کو",
+            "پڑوسیوں کو",
+            "دوستوں کو",
+          ],
+          correct: 1,
+          exp: "زکوٰۃ اپنے اصول (والدین، دادا دادی وغیرہ)، فروع (اولاد، پوتے پوتیاں وغیرہ) اور میاں بیوی کو آپس میں دینا جائز نہیں، اسی طرح بنو ہاشم کو بھی زکوٰۃ نہیں دی جا سکتی۔",
+        },
+
+        {
+          q: "اگر زکوٰۃ واجب ہونے کے بعد، ادا کرنے سے پہلے ہی مال تباہ ہو جائے تو کیا حکم ہے؟",
+          options: [
+            "زکوٰۃ کا فرض ساقط ہو جاتا ہے",
+            "پھر بھی زکوٰۃ ادا کرنا لازم ہے",
+            "آدھی زکوٰۃ دینا ہوگی",
+            "قرض کے طور پر واجب رہے گی",
+          ],
+          correct: 0,
+          exp: "زکوٰۃ واجب ہونے کے بعد اگر مال ادائیگی سے پہلے ہی تباہ ہو جائے تو ایسے شخص سے زکوٰۃ کا فریضہ ساقط ہو جاتا ہے۔",
+        },
+
+        {
+          q: "اگر صاحبِ نصاب سال پورا ہونے سے پہلے ہی زکوٰۃ ادا کر دے تو کیا حکم ہے؟",
+          options: [
+            "ناجائز ہے",
+            "جائز ہے",
+            "دوبارہ ادا کرنی ہوگی",
+            "صرف آدھی معتبر ہوگی",
+          ],
+          correct: 1,
+          exp: "نصاب کا مالک ہونے کی صورت میں سال گزرنے سے قبل ہی زکوٰۃ ادا کر دینا بھی جائز ہے۔",
+        },
+
+        {
+          q: "اگر جانوروں کو سال کے زیادہ حصے (چھ ماہ یا زیادہ) گھر پر چارہ کھلایا جائے (آزاد چرنے نہ دیا جائے) تو زکوٰۃ کا کیا حکم ہے؟",
+          options: [
+            "زکوٰۃ واجب ہوگی",
+            "زکوٰۃ واجب نہیں ہوگی",
+            "آدھی زکوٰۃ واجب ہوگی",
+            "دگنی زکوٰۃ واجب ہوگی",
+          ],
+          correct: 1,
+          exp: "جانوروں پر زکوٰۃ واجب ہونے کی ایک شرط ان کا آزادانہ جنگل میں چرنا ہے۔ اگر چھ ماہ یا زیادہ عرصہ گھر پر چارہ کھلایا جائے تو زکوٰۃ واجب نہیں ہوگی۔",
+        },
+
+        {
+          q: "اکسٹھ سے پچھتر اونٹوں کے درمیان بطور زکوٰۃ کیا واجب ہوتا ہے؟",
+          options: [
+            "حِقّہ",
+            "جذعہ (چار سالہ اونٹنی کا بچہ)",
+            "بنتِ لبون",
+            "دو حِقّہ",
+          ],
+          correct: 1,
+          exp: "اکسٹھ اونٹ ہونے پر ایک جذعہ، یعنی اونٹنی کا چار سالہ بچہ، بطور زکوٰۃ واجب ہوتا ہے اور یہ پچھتر تک برقرار رہتا ہے۔",
+        },
+
+        {
+          q: "چھہتر سے نوے اونٹوں کے درمیان بطور زکوٰۃ کیا واجب ہوتا ہے؟",
+          options: [
+            "ایک حِقّہ",
+            "دو بنتِ لبون (دو دو سالہ اونٹنیاں)",
+            "ایک جذعہ",
+            "تین بکریاں",
+          ],
+          correct: 1,
+          exp: "چھہتر اونٹ ہونے پر دو بنتِ لبون، یعنی دو دو سال کی دو اونٹنیاں، بطور زکوٰۃ واجب ہوتی ہیں۔",
+        },
+
+        {
+          q: "اکیانوے سے ایک سو بیس اونٹوں کے درمیان بطور زکوٰۃ کیا واجب ہوتا ہے؟",
+          options: [
+            "دو بنتِ لبون",
+            "دو حِقّہ (تین تین سالہ اونٹنیاں)",
+            "ایک جذعہ",
+            "تین حِقّہ",
+          ],
+          correct: 1,
+          exp: "اکیانوے اونٹ ہونے پر دو حِقّہ، یعنی تین تین سال کی دو اونٹنیاں، بطور زکوٰۃ واجب ہوتی ہیں، اور یہ حکم ایک سو بیس تک رہتا ہے۔",
+        },
+
+        {
+          q: "زکوٰۃ کا مال مسجد بنانے یا میت کو کفن دینے میں استعمال کرنا کیسا ہے؟",
+          options: [
+            "جائز ہے",
+            "جائز نہیں ہے",
+            "صرف مسجد کے لیے جائز ہے",
+            "صرف کفن کے لیے جائز ہے",
+          ],
+          correct: 1,
+          exp: "زکوٰۃ کے مال کا مسجد بنانا یا میت کو اس سے کفن پہنانا جائز نہیں، کیونکہ زکوٰۃ میں کسی مستحق شخص کو براہِ راست مالک بنانا شرط ہے۔",
+        },
+
+        {
+          q: "بھیڑیں اور بکریاں زکوٰۃ کے مسئلے میں آپس میں کیسی ہیں؟",
+          options: [
+            "الگ الگ حکم رکھتی ہیں",
+            "زکوٰۃ کے مسئلے میں برابر ہیں",
+            "بھیڑوں پر زکوٰۃ واجب نہیں",
+            "صرف بکریوں پر واجب ہے",
+          ],
+          correct: 1,
+          exp: "بھیڑیں اور بکریاں زکوٰۃ کے مسئلے میں برابر شمار کی جاتی ہیں۔",
+        },
+
+        {
+          q: "دو سو ایک سے تین سو بکریوں کے درمیان کتنی زکوٰۃ واجب ہوتی ہے؟",
+          options: ["دو بکریاں", "تین بکریاں", "چار بکریاں", "پانچ بکریاں"],
+          correct: 1,
+          exp: "دو سو ایک سے تین سو بکریوں تک تین بکریاں بطور زکوٰۃ واجب ہوتی ہیں۔",
+        },
+
+        {
+          q: "تین سو سے زیادہ بکریوں میں زکوٰۃ کا حساب کیسے ہوگا؟",
+          options: [
+            "ہر پچاس پر ایک بکری",
+            "ہر سو پر ایک بکری",
+            "ہر دو سو پر ایک بکری",
+            "زکوٰۃ واجب نہیں رہتی",
+          ],
+          correct: 1,
+          exp: "تین سو سے زیادہ بکریوں میں ہر سو بکریوں پر ایک بکری کے حساب سے زکوٰۃ واجب ہوتی رہے گی۔",
+        },
+
+        {
+          q: "امام ابویوسف اور امام محمد رحمہما اللہ تعالیٰ کے نزدیک اگر گھوڑوں میں صرف ایک ہی جنس (صرف نر) ہو تو زکوٰۃ کا کیا حکم ہے؟",
+          options: [
+            "زکوٰۃ واجب نہیں ہوگی",
+            "پھر بھی زکوٰۃ واجب ہوگی",
+            "آدھی زکوٰۃ واجب ہوگی",
+            "صرف مادہ ہونے پر واجب ہوگی",
+          ],
+          correct: 1,
+          exp: "امام ابویوسف اور امام محمد رحمہما اللہ تعالیٰ کے نزدیک صرف ایک جنس ہونے کی صورت میں بھی گھوڑوں کی زکوٰۃ واجب ہوگی۔",
+        },
+
+        {
+          q: "خچروں اور گدھوں میں زکوٰۃ کا کیا حکم ہے (بجز تجارت کے)؟",
+          options: [
+            "زکوٰۃ واجب ہے",
+            "زکوٰۃ واجب نہیں ہے",
+            "آدھی زکوٰۃ واجب ہے",
+            "صرف گدھوں پر واجب ہے",
+          ],
+          correct: 1,
+          exp: "امام ابویوسف رحمہ اللہ تعالیٰ نے فرمایا کہ خچروں اور گدھوں میں بطور زکوٰۃ کوئی چیز واجب نہیں ہوتی، سوائے اس کے کہ وہ تجارت کے لیے رکھے گئے ہوں۔",
+        },
+
+        {
+          q: "دو سو درہم سے زائد چاندی پر امام ابوحنیفہ رحمہ اللہ تعالیٰ کے نزدیک زکوٰۃ کیسے بڑھتی ہے؟",
+          options: [
+            "ہر بیس درہم پر ایک درہم",
+            "ہر چالیس درہم پر ایک درہم",
+            "ہر سو درہم پر ایک درہم",
+            "زیادتی پر زکوٰۃ نہیں بڑھتی",
+          ],
+          correct: 1,
+          exp: "امام اعظم ابوحنیفہ رحمہ اللہ تعالیٰ کے نزدیک دو سو درہم سے زائد ہر چالیس درہم پر ایک درہم زکوٰۃ واجب ہوتی ہے۔",
+        },
+
+        {
+          q: "اگر کسی سکے میں چاندی کا حصہ کھوٹ (ملاوٹ) سے زیادہ ہو تو اس پر کیا حکم لگے گا؟",
+          options: [
+            "چاندی کا حکم لگے گا",
+            "سامان تجارت کا حکم لگے گا",
+            "کوئی زکوٰۃ واجب نہیں ہوگی",
+            "سونے کا حکم لگے گا",
+          ],
+          correct: 0,
+          exp: "اگر کسی چیز پر چاندی کا غلبہ ہو تو وہ چاندی کے حکم میں ہوگی، اور اگر ملاوٹ غالب ہو تو وہ سامان کے حکم میں ہوگی۔",
+        },
+
+        {
+          q: "بیس مثقال سے زائد سونے پر امام ابوحنیفہ رحمہ اللہ تعالیٰ کے نزدیک ہر چار مثقال کی زیادتی پر کتنی زکوٰۃ واجب ہوتی ہے؟",
+          options: ["ایک قیراط", "دو قیراط", "چار قیراط", "نصف مثقال"],
+          correct: 1,
+          exp: "امام اعظم ابوحنیفہ رحمہ اللہ تعالیٰ کے نزدیک بیس مثقال سے زائد ہر چار مثقال پر دو قیراط زکوٰۃ واجب ہوتی ہے۔",
+        },
+
+        {
+          q: "سونے چاندی کے زیورات (ٹکڑوں) اور برتنوں پر زکوٰۃ کا کیا حکم ہے؟",
+          options: [
+            "زکوٰۃ واجب نہیں",
+            "زکوٰۃ واجب ہے",
+            "صرف زیورات پر واجب ہے",
+            "صرف برتنوں پر واجب ہے",
+          ],
+          correct: 1,
+          exp: "سونے چاندی کے ڈلیوں (ٹکڑوں) میں اور سونے چاندی کے برتنوں پر بھی زکوٰۃ واجب ہوتی ہے۔",
+        },
+
+        {
+          q: "امام ابویوسف رحمہ اللہ تعالیٰ کے نزدیک تجارتی سامان کی قیمت کس چیز کے ساتھ لگائی جائے گی؟",
+          options: [
+            "ہمیشہ سونے کے ساتھ",
+            "جس نقدی کے ساتھ اسے خریدا گیا تھا",
+            "ہمیشہ چاندی کے ساتھ",
+            "خریدار کی مرضی کے مطابق",
+          ],
+          correct: 1,
+          exp: "امام ابویوسف رحمہ اللہ تعالیٰ کے نزدیک سامانِ تجارت کی قیمت اسی نقدی کے ساتھ لگائی جائے گی جس کے ساتھ اسے خریدا گیا تھا۔",
+        },
+
+        {
+          q: "امام ابوحنیفہ رحمہ اللہ تعالیٰ کے نزدیک نصاب پورا کرنے کے لیے سونے کو چاندی کے ساتھ کس طرح ملایا جائے گا؟",
+          options: [
+            "اجزاء (حصص) کے اعتبار سے",
+            "قیمت کے اعتبار سے",
+            "بالکل ملایا نہیں جائے گا",
+            "وزن کے اعتبار سے",
+          ],
+          correct: 1,
+          exp: "امام اعظم ابوحنیفہ رحمہ اللہ تعالیٰ کے نزدیک سونے کو چاندی کے ساتھ قیمت کے لحاظ سے ملایا جائے گا، جبکہ صاحبین کے نزدیک اجزاء کے اعتبار سے ملایا جائے گا۔",
+        },
+
+        {
+          q: "مشقت سے (یعنی ڈول یا رہٹ کے ذریعے) سیراب کی گئی زمین پر کتنا عُشر واجب ہوتا ہے؟",
+          options: [
+            "پورا عُشر",
+            "نصف عُشر",
+            "کوئی عُشر واجب نہیں",
+            "دوگنا عُشر",
+          ],
+          correct: 1,
+          exp: "جس زمین کو سیراب کرنے میں مشقت ہو، یعنی ڈول یا رہٹ سے پانی لا کر سیراب کیا جائے، اس پر پورے عُشر کی بجائے نصف عُشر واجب ہوتا ہے۔",
+        },
+
+        {
+          q: "خراجی زمین (جس پر ٹیکس لگایا گیا ہو) کی پیداوار میں عُشر کا کیا حکم ہے؟",
+          options: [
+            "پورا عُشر واجب ہوتا ہے",
+            "عُشر واجب نہیں ہوتا",
+            "نصف عُشر واجب ہوتا ہے",
+            "دوگنا عُشر واجب ہوتا ہے",
+          ],
+          correct: 1,
+          exp: "خراجی زمین، یعنی جس پر ٹیکس (خراج) لگایا گیا ہو، اس کی پیداوار میں عُشر واجب نہیں ہوتا۔",
+        },
+      ];
+
+      // ---------- Master bank: Hajj questions (کتاب کے صفحہ ۱۲۲ تا ۱۴۳) ----------
+      const hajjQuestions = [
+        {
+          q: "حج فرض ہونے کی بنیادی شرائط میں سے ایک کیا ہے؟",
+          options: [
+            "صرف بالغ ہونا",
+            "آزاد، مسلمان، عاقل، بالغ اور زاد راہ و سواری پر قدرت رکھنا",
+            "صرف مکہ کا رہائشی ہونا",
+            "صرف مرد ہونا",
+          ],
+          correct: 1,
+          exp: "حج اس آزاد، مسلمان، عاقل و بالغ شخص پر واجب ہوتا ہے جو زاد راہ اور سواری پر قدرت رکھتا ہو اور اس کے گھر والوں کی ضروریات سے زائد خرچ اور راستے کی رقم موجود ہو۔",
+        },
+        {
+          q: "عورت کے لیے حج پر جانے کی ایک اضافی شرط کیا ہے؟",
+          options: [
+            "اس کے ساتھ شوہر یا کوئی محرم ہو",
+            "اسے کسی کی اجازت کی ضرورت نہیں",
+            "وہ صرف اکیلی سفر کرے",
+            "اسے حج کی کوئی شرط نہیں",
+          ],
+          correct: 0,
+          exp: "عورت کے لیے حج واجب ہونے کے لیے یہ بھی ضروری ہے کہ اس کے ساتھ اس کا شوہر یا کوئی محرم ہو، الا یہ کہ مکہ اور عورت کے درمیان تین دن یا اس سے زیادہ کا فاصلہ نہ ہو۔",
+        },
+        {
+          q: "اہلِ مدینہ کے لیے میقات کون سی جگہ ہے؟",
+          options: ["جحفہ", "ذوالحلیفہ", "قرن المنازل", "یلملم"],
+          correct: 1,
+          exp: "مدینہ منورہ کی طرف سے آنے والوں کے لیے میقات ذوالحلیفہ ہے۔",
+        },
+        {
+          q: "اہلِ شام (ذوالحلیفہ کی طرف سے نہ آنے والوں) کے لیے میقات کیا ہے؟",
+          options: ["جحفہ", "قرن المنازل", "ذات عرق", "یلملم"],
+          correct: 0,
+          exp: "شام کی طرف سے آنے والوں کی میقات جحفہ ہے۔",
+        },
+        {
+          q: "نجد والوں کے لیے میقات کیا مقرر ہے؟",
+          options: ["یلملم", "ذات عرق", "قرن المنازل", "جحفہ"],
+          correct: 2,
+          exp: "نجد یعنی نجدیوں کے لیے میقات قرن المنازل ہے۔",
+        },
+        {
+          q: "یمن والوں کے لیے میقات کون سی جگہ ہے؟",
+          options: ["یلملم", "جحفہ", "ذات عرق", "ذوالحلیفہ"],
+          correct: 0,
+          exp: "یمن کی طرف سے آنے والوں کے لیے میقات یلملم ہے۔",
+        },
+        {
+          q: "عراقیوں کے لیے میقات کیا ہے؟",
+          options: ["ذات عرق", "یلملم", "جحفہ", "قرن المنازل"],
+          correct: 0,
+          exp: "اہلِ عراق کے لیے میقات ذات عرق ہے۔",
+        },
+        {
+          q: "اگر کوئی شخص میقات کے اندر ہی رہتا ہو (یعنی حرم اور میقات کے درمیان) تو اس کے لیے میقات کیا ہوگی؟",
+          options: [
+            "اس کا اپنا مقام",
+            "لازمی طور پر ذوالحلیفہ",
+            "لازمی طور پر جحفہ",
+            "اس پر میقات کا حکم ہی نہیں",
+          ],
+          correct: 0,
+          exp: "جو آدمی میقات کے اندر ہی رہتا ہو، حج کے لیے اس کے لیے اس کا اپنا مقام ہی میقات ہوگی، اور مکہ میں رہائش پذیر شخص کے لیے حرمِ شریف ہی میقات ہوگی۔",
+        },
+        {
+          q: "اگر کوئی شخص میقات سے پہلے ہی احرام باندھ لے تو اس کا کیا حکم ہے؟",
+          options: [
+            "یہ جائز نہیں",
+            "یہ بھی جائز ہے",
+            "اس کا حج باطل ہو جاتا ہے",
+            "اسے دَم لازم آتا ہے",
+          ],
+          correct: 1,
+          exp: "اگر کوئی بندہ ان مواقیت سے پہلے ہی احرام باندھ لے تب بھی جائز ہے۔",
+        },
+        {
+          q: "احرام باندھنے کے وقت غسل یا وضو کرنے کا کیا حکم ہے؟",
+          options: [
+            "بالکل ضروری (فرض) ہے",
+            "زیادہ فضیلت کا باعث ہے، واجب نہیں",
+            "مکروہ ہے",
+            "حرام ہے",
+          ],
+          correct: 1,
+          exp: "جب احرام باندھنے کا ارادہ کرے تو غسل کرے یا وضو کرے جبکہ غسل کرے تو زیادہ فضیلت کا باعث ہے، یہ محض استحباب ہے، فرض نہیں۔",
+        },
+        {
+          q: "احرام کے لیے مرد کے لیے کپڑوں کی افضل صورت کیا ہے؟",
+          options: [
+            "سلا ہوا کرتا اور پاجامہ",
+            "دو نئے یا دھلے ہوئے دھلے کپڑے یعنی تہبند اور چادر",
+            "کوئی بھی رنگین لباس",
+            "موزے اور جوتے",
+          ],
+          correct: 1,
+          exp: "احرام کے بعد نئے کپڑے یا دھلے ہوئے دو کپڑے یعنی تہبند اور چادر پہن لے، اگر خوشبو میسر ہو تو وہ بھی لگا لے۔",
+        },
+        {
+          q: "احرام کی نیت کے بعد سب سے پہلے کیا پڑھا جاتا ہے؟",
+          options: ["تلبیہ", "خطبہ", "اذان", "تشہد"],
+          correct: 0,
+          exp: "احرام باندھنے کے بعد تلبیہ پڑھی جاتی ہے جس میں اللہ تعالیٰ کی بارگاہ میں حاضری اور اس کی وحدانیت کا اقرار ہوتا ہے۔",
+        },
+        {
+          q: "تلبیہ کہہ لینے کے بعد محرم کے لیے کیا چیز ممنوع ہو جاتی ہے؟",
+          options: [
+            "صرف نماز پڑھنا",
+            "جھوٹ بولنا اور جھگڑا کرنا جیسی عام باتیں تو پہلے سے منع تھیں، مگر خوشبو، سلے کپڑے، شکار اور بال ناخن کاٹنا منع ہو جاتے ہیں",
+            "صرف پانی پینا",
+            "صرف سونا",
+          ],
+          correct: 1,
+          exp: "تلبیہ کہہ کر محرم ہو جانے کے بعد خوشبو لگانا، سلے ہوئے کپڑے (قمیص، شلوار، پگڑی، ٹوپی) پہننا، شکار کرنا اور بال، ناخن کترنا منع ہو جاتا ہے۔",
+        },
+        {
+          q: "احرام کی حالت میں مرد کے لیے سر ڈھانپنے کا کیا حکم ہے؟",
+          options: [
+            "جائز ہے",
+            "منع ہے",
+            "صرف رات میں جائز ہے",
+            "صرف سردی میں جائز ہے",
+          ],
+          correct: 1,
+          exp: "احرام کی حالت میں مرد کے لیے سر ڈھانپنا منع ہے۔",
+        },
+        {
+          q: "احرام کی حالت میں عورت کے چہرے سے متعلق کیا حکم بیان کیا گیا ہے؟",
+          options: [
+            "نقاب پہننا لازم ہے",
+            "چہرہ کھلا رکھے گی، مگر تلبیہ میں آواز بلند نہیں کرے گی",
+            "چہرہ ڈھانپنا واجب ہے",
+            "دستانے پہننا لازم ہے",
+          ],
+          correct: 1,
+          exp: "عورت اپنے چہرے کو کھلا رکھے گی مگر تلبیہ میں آواز بلند نہیں کرے گی۔",
+        },
+        {
+          q: "حج کی کتنی قسمیں بیان کی گئی ہیں؟",
+          options: ["دو: افراد اور قِران", "تین: افراد، تمتع اور قِران", "چار قسمیں", "صرف ایک قسم"],
+          correct: 1,
+          exp: "حج کی تین قسمیں ہیں: حجِ افراد، حجِ تمتع اور حجِ قِران۔",
+        },
+        {
+          q: "حجِ افراد کسے کہتے ہیں؟",
+          options: [
+            "صرف حج کی نیت سے اکیلا احرام باندھنا",
+            "عمرہ اور حج دونوں ایک ساتھ کرنا",
+            "عمرہ کر کے حلال ہو جانا پھر حج کرنا",
+            "قربانی کے بغیر حج کرنا",
+          ],
+          correct: 0,
+          exp: "حجِ افراد یہ ہے کہ آدمی صرف حج کی نیت سے احرام باندھے، اس کے ساتھ عمرہ شامل نہ ہو۔",
+        },
+        {
+          q: "حجِ قِران میں کیا کیا جاتا ہے؟",
+          options: [
+            "حج اور عمرہ دونوں کے لیے ایک ساتھ احرام باندھنا",
+            "صرف عمرہ کرنا",
+            "صرف حج کرنا",
+            "احرام کے بغیر طواف کرنا",
+          ],
+          correct: 0,
+          exp: "حجِ قِران میں آدمی حج اور عمرہ دونوں کی نیت سے ایک ساتھ احرام باندھتا ہے۔",
+        },
+        {
+          q: "حجِ تمتع اور حجِ قِران کرنے والے پر کیا چیز واجب ہوتی ہے (بشرطیکہ وہ حرم کا رہائشی نہ ہو)؟",
+          options: ["روزہ رکھنا", "دَم (قربانی)", "اعتکاف کرنا", "کچھ بھی واجب نہیں"],
+          correct: 1,
+          exp: "حجِ تمتع اور حجِ قِران کرنے والے پر دَم یعنی قربانی واجب ہوتی ہے، بشرطیکہ وہ حرم کا رہائشی نہ ہو۔",
+        },
+        {
+          q: "اگر حجِ تمتع یا قِران کرنے والے کو قربانی کا جانور میسر نہ آئے تو اس پر کیا واجب ہے؟",
+          options: [
+            "کچھ بھی واجب نہیں",
+            "حج کے دنوں میں تین اور واپس جا کر سات، یعنی کل دس روزے رکھے",
+            "صرف ایک دن کا روزہ",
+            "صدقہ دینا",
+          ],
+          correct: 1,
+          exp: "اگر آدمی جانور مہیا نہ کر سکے تو ذبح کے دنوں میں تین اور اپنے گھر واپس جانے کے بعد سات روزے رکھے، یوں کل دس روزے ہوں گے۔",
+        },
+        {
+          q: "مکہ میں داخل ہو کر سب سے پہلے کیا کیا جاتا ہے؟",
+          options: [
+            "منیٰ جانا",
+            "خانہ کعبہ شریف کا طواف (طوافِ قدوم)",
+            "عرفات جانا",
+            "براہ راست حلق کروانا",
+          ],
+          correct: 1,
+          exp: "مکہ مکرمہ آ کر خانہ کعبہ شریف کا طواف کیا جاتا ہے جسے طوافِ قدوم کہا جاتا ہے۔",
+        },
+        {
+          q: "طوافِ قدوم کے بعد کیا عمل کیا جاتا ہے؟",
+          options: [
+            "صفا و مروہ کے درمیان سعی",
+            "رمی الجمار",
+            "قربانی",
+            "حلق",
+          ],
+          correct: 0,
+          exp: "طواف کے بعد صفا و مروہ کے درمیان سعی کی جاتی ہے۔",
+        },
+        {
+          q: "صفا و مروہ کے درمیان سعی کتنی مرتبہ کی جاتی ہے؟",
+          options: ["تین مرتبہ", "پانچ مرتبہ", "سات مرتبہ", "نو مرتبہ"],
+          correct: 2,
+          exp: "صفا و مروہ کے درمیان سعی سات مرتبہ کی جاتی ہے۔",
+        },
+        {
+          q: "حج کا سب سے اہم رکن (وقوفِ عرفہ) کس تاریخ کو ہوتا ہے؟",
+          options: [
+            "۸ ذوالحجہ",
+            "۹ ذوالحجہ",
+            "۱۰ ذوالحجہ",
+            "۱۱ ذوالحجہ",
+          ],
+          correct: 1,
+          exp: "وقوفِ عرفہ، جو حج کا رکنِ اعظم ہے، ۹ ذوالحجہ کو ہوتا ہے۔",
+        },
+        {
+          q: "اگر کوئی شخص وقوفِ عرفہ سے رہ جائے تو کیا حکم ہے؟",
+          options: [
+            "حج مکمل شمار ہوگا",
+            "حج فوت ہو جاتا ہے، اسے عمرہ کے افعال مکمل کر کے آئندہ سال قضا کرنی ہوگی",
+            "کچھ بھی لازم نہیں",
+            "صرف صدقہ دینا کافی ہے",
+          ],
+          correct: 1,
+          exp: "جو شخص وقوفِ عرفہ سے رہ جائے، اس کا حج فوت ہو جاتا ہے، وہ عمرہ کے افعال ادا کر کے حِلال ہو جائے گا اور اسے آئندہ سال حج کی قضا کرنا ہوگی۔",
+        },
+        {
+          q: "عرفات سے واپسی پر مزدلفہ میں مغرب اور عشاء کی نمازوں کا کیا حکم ہے؟",
+          options: [
+            "دونوں اپنے اپنے وقت پر الگ الگ پڑھی جائیں",
+            "دونوں نمازیں عشاء کے وقت جمع کر کے پڑھی جاتی ہیں",
+            "صرف مغرب پڑھی جاتی ہے",
+            "دونوں معاف ہیں",
+          ],
+          correct: 1,
+          exp: "مزدلفہ پہنچ کر مغرب اور عشاء کی نمازیں عشاء کے وقت جمع کر کے پڑھی جاتی ہیں۔",
+        },
+        {
+          q: "منیٰ میں ۱۰ ذوالحجہ کو سب سے پہلے کون سا عمل کیا جاتا ہے؟",
+          options: [
+            "طوافِ زیارت",
+            "جمرہ عقبہ کی رمی",
+            "حلق یا تقصیر",
+            "قربانی",
+          ],
+          correct: 1,
+          exp: "۱۰ ذوالحجہ کو سب سے پہلے صرف جمرہ عقبہ کو سات کنکریاں ماری جاتی ہیں۔",
+        },
+        {
+          q: "ہر جمرہ کو کنکری مارنے کی مقدار کتنی ہے؟",
+          options: ["تین کنکریاں", "پانچ کنکریاں", "سات کنکریاں", "نو کنکریاں"],
+          correct: 2,
+          exp: "ہر جمرے کو سات سات کنکریاں ماری جاتی ہیں۔",
+        },
+        {
+          q: "ایامِ تشریق (۱۱، ۱۲، ۱۳ ذوالحجہ) میں رمی کی کیا ترتیب ہے؟",
+          options: [
+            "صرف جمرہ عقبہ کو رمی کی جاتی ہے",
+            "تینوں جمرات (اولیٰ، وسطیٰ، عقبہ) کو ترتیب سے سات، سات کنکریاں ماری جاتی ہیں",
+            "کوئی رمی نہیں کی جاتی",
+            "صرف جمرہ اولیٰ کو رمی کی جاتی ہے",
+          ],
+          correct: 1,
+          exp: "ایامِ تشریق میں تینوں جمرات کو بالترتیب (پہلے جمرہ اولیٰ، پھر وسطیٰ، پھر عقبہ) سات سات کنکریاں ماری جاتی ہیں۔",
+        },
+        {
+          q: "قربانی کے بعد سر منڈوانا یا بال کتروانا، ان میں سے افضل کیا ہے؟",
+          options: [
+            "بال کتروانا افضل ہے",
+            "سر منڈوانا افضل ہے",
+            "دونوں برابر ہیں",
+            "دونوں میں سے کوئی جائز نہیں",
+          ],
+          correct: 1,
+          exp: "قربانی کے بعد سر منڈوانا افضل ہے جبکہ بال کتروانا بھی جائز ہے۔",
+        },
+        {
+          q: "عورت کے لیے حلق (سر منڈوانے) کا کیا حکم ہے؟",
+          options: [
+            "عورت بھی حلق کروائے",
+            "عورت صرف بال کتروائے گی (تقصیر)، حلق نہیں",
+            "عورت پر کچھ لازم نہیں",
+            "عورت پورا سر منڈوائے",
+          ],
+          correct: 1,
+          exp: "عورت حلق نہیں کروائے گی بلکہ صرف اپنے بال (تھوڑا سا) کتروائے گی۔",
+        },
+        {
+          q: "رمی اور حلق (یا تقصیر) کے بعد محرم پر کیا چیزیں حلال ہو جاتی ہیں؟",
+          options: [
+            "کچھ بھی حلال نہیں ہوتا",
+            "عورت کے علاوہ ہر چیز حلال ہو جاتی ہے",
+            "صرف کھانا حلال ہوتا ہے",
+            "صرف سلے کپڑے حلال ہوتے ہیں",
+          ],
+          correct: 1,
+          exp: "رمی اور سر منڈوانے کے بعد عورت کے علاوہ اس کے لیے ہر چیز حلال ہو جاتی ہے۔",
+        },
+        {
+          q: "طوافِ زیارت کب کیا جاتا ہے؟",
+          options: [
+            "احرام باندھنے سے پہلے",
+            "منیٰ سے واپس مکہ مکرمہ آ کر، سات چکروں میں خانہ کعبہ شریف کا طواف",
+            "صرف عرفات میں",
+            "صرف مزدلفہ میں",
+          ],
+          correct: 1,
+          exp: "رمی اور حلق کے بعد مکہ مکرمہ آ کر سات چکروں میں خانہ کعبہ شریف کا طوافِ زیارت کیا جاتا ہے۔",
+        },
+        {
+          q: "طوافِ زیارت کے بعد عورت کا کیا حکم ہو جاتا ہے؟",
+          options: [
+            "وہ بدستور محرم رہتی ہے",
+            "طوافِ زیارت کی وجہ سے عورت کے علاوہ اس کے لیے ہر شے حلال ہو گئی ہوتی ہے",
+            "اسے دوبارہ احرام باندھنا ہوگا",
+            "اس پر مزید کوئی عمل باقی نہیں رہتا",
+          ],
+          correct: 1,
+          exp: "طوافِ زیارت یہ ہے کہ اس کے بعد مکہ مکرمہ آ جائے اور سات چکروں میں خانہ کعبہ شریف کا طواف کرے، پھر اگر طوافِ قدوم میں صفا و مروہ کے درمیان سعی کر چکا ہے تو یہاں اسے دوبارہ سعی کی ضرورت نہیں، اور اس عورت کے لیے بھی حلال ہو گیا۔",
+        },
+        {
+          q: "طوافِ زیارت کے بعد حاجی کہاں واپس جاتا اور قیام کرتا ہے؟",
+          options: ["مکہ میں ہی رہتا ہے", "منیٰ کی طرف واپس آتا اور وہیں قیام کرتا ہے", "مدینہ چلا جاتا ہے", "عرفات واپس جاتا ہے"],
+          correct: 1,
+          exp: "طوافِ زیارت کے بعد پھر واپس منیٰ کی طرف آئے اور وہیں مقیم رہے۔",
+        },
+        {
+          q: "طوافِ وداع (رخصتی طواف) کس پر واجب ہے؟",
+          options: [
+            "صرف اہلِ مکہ پر",
+            "باہر سے آنے والے (آفاقی) حجاج پر",
+            "کسی پر بھی واجب نہیں",
+            "صرف عورتوں پر",
+          ],
+          correct: 1,
+          exp: "طوافِ وداع باہر سے آنے والے حجاج (آفاقی) پر واجب ہے، اہلِ مکہ پر واجب نہیں۔",
+        },
+        {
+          q: "اگر آفاقی حاجی طوافِ وداع کیے بغیر واپس چلا جائے تو کیا حکم ہے؟",
+          options: [
+            "کوئی حکم نہیں",
+            "اس پر دَم واجب ہوتا ہے",
+            "اس کا حج باطل ہو جاتا ہے",
+            "اسے دوبارہ احرام باندھنا ہوگا",
+          ],
+          correct: 1,
+          exp: "طوافِ وداع چھوڑنے کی صورت میں آفاقی حاجی پر دَم واجب ہو جاتا ہے۔",
+        },
+        {
+          q: "اِحصار (کسی رکاوٹ جیسے بیماری یا دشمن کی وجہ سے حج مکمل نہ کر سکنا) کی صورت میں کیا کیا جاتا ہے؟",
+          options: [
+            "کچھ نہیں کرنا پڑتا",
+            "جہاں روکا گیا وہیں جانور ذبح کر کے حِلال ہوا جاتا ہے",
+            "اگلے سال دوبارہ احرام باندھا جاتا ہے",
+            "طوافِ زیارت واجب رہتا ہے",
+          ],
+          correct: 1,
+          exp: "اِحصار کی صورت میں جس جگہ روکا گیا وہیں جانور ذبح کر کے حلال ہوا جاتا ہے۔",
+        },
+        {
+          q: "احرام کی حالت میں نکاح کرنے یا کروانے کا کیا حکم ہے؟",
+          options: ["جائز ہے", "جائز نہیں", "صرف مرد کے لیے جائز ہے", "صرف عورت کے لیے جائز ہے"],
+          correct: 1,
+          exp: "محرم کے لیے احرام کی حالت میں نکاح کرنا یا کروانا جائز نہیں۔",
+        },
+        {
+          q: "احرام کی حالت میں شکار کرنے کا کیا حکم ہے؟",
+          options: ["جائز ہے", "منع ہے", "صرف رات میں جائز ہے", "صرف پرندوں کا شکار جائز ہے"],
+          correct: 1,
+          exp: "تلبیہ کہہ کر محرم ہو جانے کے بعد شکار کرنا منع ہے، نہ ہی اشارہ کر کے شکار پر دلالت کرے۔",
+        },
+        {
+          q: "اہلِ مکہ (حرم کے رہائشی) کے لیے حجِ تمتع یا قِران کرنے کا کیا حکم ہے؟",
+          options: [
+            "ان پر بھی دَم واجب ہوتا ہے",
+            "ان کے لیے حجِ تمتع و قِران نہیں، وہ صرف حجِ افراد کریں گے",
+            "ان کے لیے دونوں طرح جائز اور برابر ہے",
+            "ان پر حج ہی واجب نہیں",
+          ],
+          correct: 1,
+          exp: "اہلِ مکہ یعنی حرم کے رہائشیوں کے لیے حجِ تمتع اور حجِ قِران کے علاوہ حج کرنا جائز نہیں یعنی وہ حجِ افراد کریں گے، اور ان پر دَم بھی واجب نہیں ہوتا۔",
+        },
+        {
+          q: "مزدلفہ میں وقوف کس وقت تک کیا جاتا ہے؟",
+          options: [
+            "غروبِ آفتاب تک",
+            "فجر سے طلوعِ آفتاب کے قریب تک",
+            "ظہر تک",
+            "عشاء تک",
+          ],
+          correct: 1,
+          exp: "مزدلفہ میں فجر کی نماز کے بعد سے طلوعِ آفتاب کے قریب تک وقوف کیا جاتا ہے۔",
+        },
+      ];
+
+      // ---------- Utility: Fisher-Yates shuffle ----------
+      function shuffle(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+
+      // Build this session's 25 questions: 13 random Zakat + 12 random Hajj,
+      // random order + shuffled options
+      function buildSessionQuestions() {
+        const pickedZakat = shuffle(zakatQuestions).slice(0, 13);
+        const pickedHajj = shuffle(hajjQuestions).slice(0, 12);
+        const picked = shuffle([...pickedZakat, ...pickedHajj]);
+        return picked.map((item) => {
+          const optIdx = item.options.map((opt, i) => ({ opt, i }));
+          const shuffledOpts = shuffle(optIdx);
+          const newOptions = shuffledOpts.map((o) => o.opt);
+          const newCorrect = shuffledOpts.findIndex(
+            (o) => o.i === item.correct,
+          );
+          return {
+            q: item.q,
+            options: newOptions,
+            correct: newCorrect,
+            exp: item.exp,
+          };
+        });
+      }
+
+      let questions = [];
+      let current = 0;
+      let score = 0;
+      let streak = 0;
+      let bestStreak = 0;
+      let userAnswers = [];
+      let locked = false;
+
+      const introScreen = document.getElementById("intro-screen");
+      const quizScreen = document.getElementById("quiz-screen");
+      const resultScreen = document.getElementById("result-screen");
+      const startBtn = document.getElementById("start-btn");
+      const nextBtn = document.getElementById("next-btn");
+      const questionText = document.getElementById("question-text");
+      const optionsContainer = document.getElementById("options-container");
+      const explanationBox = document.getElementById("explanation-box");
+      const progressLabel = document.getElementById("progress-label");
+      const progressFill = document.getElementById("progress-fill");
+      const streakBadge = document.getElementById("streak-badge");
+      const qWrap = document.getElementById("q-wrap");
+      const scoreBig = document.getElementById("score-big");
+      const remarkText = document.getElementById("remark-text");
+      const remarkSub = document.getElementById("remark-sub");
+      const retryBtn = document.getElementById("retry-btn");
+      const reviewBtn = document.getElementById("review-btn");
+      const reviewList = document.getElementById("review-list");
+
+      function addRipple(e, btn) {
+        const rect = btn.getBoundingClientRect();
+        const ripple = document.createElement("span");
+        ripple.className = "ripple";
+        const size = Math.max(rect.width, rect.height);
+        ripple.style.width = ripple.style.height = size + "px";
+        ripple.style.left = e.clientX - rect.left - size / 2 + "px";
+        ripple.style.top = e.clientY - rect.top - size / 2 + "px";
+        btn.appendChild(ripple);
+        setTimeout(() => ripple.remove(), 600);
+      }
+
+      document.querySelectorAll(".btn").forEach((btn) => {
+        btn.addEventListener("click", (e) => addRipple(e, btn));
+      });
+
+      startBtn.addEventListener("click", () => {
+        if (window.goatcounter && window.goatcounter.count) {
+          window.goatcounter.count({
+            path: "quiz-started",
+            title: "Quiz Started",
+            event: true,
+          });
+        }
+        questions = buildSessionQuestions();
+        introScreen.style.display = "none";
+        quizScreen.style.display = "block";
+        current = 0;
+        score = 0;
+        streak = 0;
+        bestStreak = 0;
+        userAnswers = [];
+        renderQuestion();
+      });
+
+      function renderQuestion() {
+        locked = false;
+        nextBtn.disabled = true;
+        explanationBox.classList.remove("show");
+        explanationBox.textContent = "";
+
+        qWrap.style.animation = "none";
+        void qWrap.offsetWidth;
+        qWrap.style.animation = "";
+
+        const total = questions.length;
+        progressLabel.textContent = `سوال ${toUrduNum(current + 1)} / ${toUrduNum(total)}`;
+        progressFill.style.width = `${(current / total) * 100}%`;
+
+        if (streak >= 3) {
+          streakBadge.textContent = `🔥 ${toUrduNum(streak)}`;
+          streakBadge.classList.add("show");
+        } else {
+          streakBadge.classList.remove("show");
+        }
+
+        const item = questions[current];
+        questionText.textContent = item.q;
+        optionsContainer.innerHTML = "";
+
+        const keyLabels = ["1", "2", "3", "4"];
+        item.options.forEach((optText, idx) => {
+          const div = document.createElement("div");
+          div.className = "option";
+          div.setAttribute("tabindex", "0");
+          div.setAttribute("role", "button");
+
+          const label = document.createElement("span");
+          label.textContent = optText;
+          label.style.flex = "1";
+
+          const badge = document.createElement("span");
+          badge.className = "icon-badge";
+          badge.textContent = "";
+
+          const keyHint = document.createElement("span");
+          keyHint.className = "key-hint";
+          keyHint.textContent = keyLabels[idx];
+
+          div.appendChild(badge);
+          div.appendChild(label);
+          div.appendChild(keyHint);
+
+          div.addEventListener("click", () => selectOption(idx));
+          div.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              selectOption(idx);
+            }
+          });
+          optionsContainer.appendChild(div);
+        });
+
+        nextBtn.textContent =
+          current === total - 1 ? "نتیجہ دیکھیں" : "اگلا سوال";
+      }
+
+      function selectOption(idx) {
+        if (locked) return;
+        locked = true;
+
+        const item = questions[current];
+        const optionEls = optionsContainer.querySelectorAll(".option");
+        const isCorrect = idx === item.correct;
+
+        optionEls.forEach((el, i) => {
+          el.classList.add("locked");
+          if (i === item.correct) el.classList.add("correct");
+          if (i === idx && !isCorrect) el.classList.add("incorrect");
+          if (i === idx) el.classList.add("selected");
+          if (i === item.correct || i === idx) {
+            const badge = el.querySelector(".icon-badge");
+            badge.textContent = i === item.correct ? "✓" : "✕";
+          }
+        });
+
+        if (isCorrect) {
+          score++;
+          streak++;
+          bestStreak = Math.max(bestStreak, streak);
+          launchHeartsCelebration();
+        } else {
+          streak = 0;
+        }
+
+        if (streak >= 3) {
+          streakBadge.textContent = `🔥 ${toUrduNum(streak)}`;
+          streakBadge.classList.add("show");
+        } else {
+          streakBadge.classList.remove("show");
+        }
+
+        userAnswers.push({
+          q: item.q,
+          chosenText: item.options[idx],
+          correctText: item.options[item.correct],
+          isCorrect,
+        });
+
+        explanationBox.textContent = item.exp;
+        explanationBox.classList.add("show");
+        nextBtn.disabled = false;
+      }
+
+      document.addEventListener("keydown", (e) => {
+        if (quizScreen.style.display !== "block") return;
+        if (["1", "2", "3", "4"].includes(e.key) && !locked) {
+          const idx = parseInt(e.key, 10) - 1;
+          const opts = optionsContainer.querySelectorAll(".option");
+          if (opts[idx]) selectOption(idx);
+        } else if (e.key === "Enter" && locked && !nextBtn.disabled) {
+          nextBtn.click();
+        }
+      });
+
+      nextBtn.addEventListener("click", () => {
+        if (current < questions.length - 1) {
+          current++;
+          renderQuestion();
+        } else {
+          showResult();
+        }
+      });
+
+      function launchConfetti() {
+        const colors = ["#ad8a4e", "#7b2d26", "#24424d", "#3f6d45", "#cbab6f"];
+        for (let i = 0; i < 46; i++) {
+          const piece = document.createElement("div");
+          piece.className = "confetti-piece";
+          piece.style.left = Math.random() * 100 + "vw";
+          piece.style.background =
+            colors[Math.floor(Math.random() * colors.length)];
+          piece.style.animationDuration = 2.2 + Math.random() * 1.6 + "s";
+          piece.style.transform = `rotate(${Math.random() * 360}deg)`;
+          document.body.appendChild(piece);
+          setTimeout(() => piece.remove(), 4200);
+        }
+      }
+
+      const praisePhrases = ["سبحان اللہ", "ماشاءاللہ", "بارک اللہ"];
+      let lastPraiseIdx = -1;
+
+      function pickPraisePhrase() {
+        let idx = Math.floor(Math.random() * praisePhrases.length);
+        if (praisePhrases.length > 1 && idx === lastPraiseIdx) {
+          idx = (idx + 1) % praisePhrases.length;
+        }
+        lastPraiseIdx = idx;
+        return praisePhrases[idx];
+      }
+
+      function launchHeartsCelebration() {
+        const overlay = document.createElement("div");
+        overlay.className = "subhanallah-overlay";
+        const text = document.createElement("div");
+        text.className = "subhanallah-text";
+        text.textContent = pickPraisePhrase();
+        overlay.appendChild(text);
+        document.body.appendChild(overlay);
+
+        const heartEmojis = ["❤️", "💛", "💚", "🤎"];
+        const total = 30;
+        for (let i = 0; i < total; i++) {
+          const heart = document.createElement("div");
+          heart.className = "heart-piece";
+          heart.textContent =
+            heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+          heart.style.left = Math.random() * 100 + "vw";
+          heart.style.setProperty("--drift", Math.random() * 90 - 45 + "px");
+          heart.style.fontSize = 16 + Math.random() * 20 + "px";
+          heart.style.animationDuration = 1.7 + Math.random() * 1.3 + "s";
+          heart.style.animationDelay = Math.random() * 0.5 + "s";
+          document.body.appendChild(heart);
+          setTimeout(() => heart.remove(), 4000);
+        }
+
+        setTimeout(() => overlay.remove(), 2600);
+      }
+
+      function showResult() {
+        quizScreen.style.display = "none";
+        resultScreen.style.display = "block";
+
+        const total = questions.length;
+        progressFill.style.width = "100%";
+        scoreBig.textContent = `${toUrduNum(score)}/${toUrduNum(total)}`;
+
+        if (window.goatcounter && window.goatcounter.count) {
+          window.goatcounter.count({
+            path: `quiz-completed-score-${score}-of-${total}`,
+            title: `Quiz Completed (${score}/${total})`,
+            event: true,
+          });
+        }
+
+        const pct = (score / total) * 100;
+        if (pct >= 80) {
+          remarkText.textContent = "ماشاءاللہ! زبردست تیاری۔";
+          remarkSub.textContent = `آپ نے زکوٰۃ و حج کے مسائل بخوبی یاد کر لیے ہیں۔ سب سے لمبی لگاتار درست جوابات کی لڑی: ${toUrduNum(bestStreak)}`;
+          launchConfetti();
+        } else if (pct >= 50) {
+          remarkText.textContent = "اچھی کوشش، مزید نظرِثانی کریں۔";
+          remarkSub.textContent =
+            "جو جوابات غلط ہوئے، ان کی وضاحت نیچے دیکھ لیں۔";
+        } else {
+          remarkText.textContent = "ابھی مزید تیاری کی ضرورت ہے۔";
+          remarkSub.textContent =
+            "کتاب کے صفحہ ۱۰۰ تا ۱۱۳ اور ۱۲۲ تا ۱۴۳ دوبارہ پڑھیں اور کوئز دہرائیں۔";
+        }
+
+        buildReview();
+      }
+
+      function buildReview() {
+        reviewList.innerHTML = "";
+        userAnswers.forEach((ans, i) => {
+          const div = document.createElement("div");
+          div.className = "review-item";
+          const tag = ans.isCorrect
+            ? '<span class="tag ok">درست</span>'
+            : '<span class="tag no">غلط</span>';
+          div.innerHTML = `${toUrduNum(i + 1)}. ${ans.q} ${tag}<br><span style="color:var(--ink-soft); font-size:15px;">درست جواب: ${ans.correctText}</span>`;
+          reviewList.appendChild(div);
+        });
+      }
+
+      reviewBtn.addEventListener("click", () => {
+        const isHidden = reviewList.style.display === "none";
+        reviewList.style.display = isHidden ? "block" : "none";
+        reviewBtn.textContent = isHidden ? "جوابات چھپائیں" : "جوابات دیکھیں";
+      });
+
+      retryBtn.addEventListener("click", () => {
+        questions = buildSessionQuestions();
+        current = 0;
+        score = 0;
+        streak = 0;
+        bestStreak = 0;
+        userAnswers = [];
+        reviewList.style.display = "none";
+        reviewList.innerHTML = "";
+        reviewBtn.textContent = "جوابات دیکھیں";
+        resultScreen.style.display = "none";
+        quizScreen.style.display = "block";
+        renderQuestion();
+      });
+    </script>
+  </body>
+</html>
